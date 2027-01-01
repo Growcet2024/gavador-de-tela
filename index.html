@@ -153,9 +153,13 @@ function desenhar(){
   if(previa.width!==video.videoWidth || previa.height!==video.videoHeight){
     
 
-/* ---------- Deixa o video leve ---------- */
+
+
+/* ---------- Deixa o video leve ---------- 1º */
   if(!video.videoWidth) return;
 /* ---------- Deixa o video leve ---------- */
+
+
 
 
     previa.width = video.videoWidth;
@@ -176,13 +180,22 @@ function desenhar(){
   if(saida) ctxSaida.drawImage(video, saida.x, saida.y, saida.w, saida.h, 0, 0, ctxSaida.canvas.width, ctxSaida.canvas.height);
 }
 
+
+
 /* ---------- ESCOLHER A TELA ---------- */
 $("escolher").onclick = async () => {
   if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
     aviso("Este aparelho não permite gravar a tela. Use o Chrome ou Edge no PC.");
     return;
   }
-  const opcoes = {video:{frameRate:30}, audio:true};
+
+
+
+  /* ---------- Deixa o video leve ---------- 2º */
+  const opcoes = {video:{frameRate:24}, audio:true};
+    /* ---------- Deixa o video leve ---------- 2º */
+
+
   /* mantém você nesta página depois de escolher a guia */
   if(window.CaptureController){
     opcoes.controller = new CaptureController();
@@ -212,6 +225,8 @@ function encerrarTela(){
   tela = relogio = null;
   $("gravar").disabled = true;
 }
+
+
 
 /* ---------- MARCAR A ÁREA COM O MOUSE ---------- */
 function posicao(e){
